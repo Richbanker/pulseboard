@@ -1,10 +1,12 @@
 # PulseBoard
 
+[![Просмотры README](https://vbr.nathanchung.dev/badge?page_id=Richbanker.pulseboard&text=README_Views)](https://github.com/Richbanker/pulseboard)
+
 Dashboard на React и TypeScript с имитацией потока данных через mock WebSocket. Проект показывает управление состоянием, обновление интерфейса по событиям и интерактивную визуализацию метрик.
 
 ## Демо
 
-[pulseboard-delta.vercel.app](https://pulseboard-delta.vercel.app/)
+[Открыть публичное демо](https://pulseboard-delta.vercel.app/) · [Репозиторий со счётчиком переходов](https://rebrand.ly/richbanker-pulseboard)
 
 ## Возможности
 
@@ -41,7 +43,7 @@ Dashboard на React и TypeScript с имитацией потока данны
 ```bash
 git clone https://github.com/Richbanker/pulseboard.git
 cd pulseboard
-npm install
+npm ci
 npm run start
 ```
 
