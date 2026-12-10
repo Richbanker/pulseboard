@@ -5,6 +5,7 @@ export const useWebSocket = (url: string) => {
   const [isConnected, setIsConnected] = useState(false);
 
   useEffect(() => {
+    setIsConnected(false);
     const ws = new WebSocket(url);
 
     ws.onopen = () => setIsConnected(true);
@@ -32,7 +33,13 @@ export const useWebSocket = (url: string) => {
       }
     };
 
-    return () => ws.close();
+    return () => {
+      ws.onopen = null;
+      ws.onclose = null;
+      ws.onerror = null;
+      ws.onmessage = null;
+      ws.close();
+    };
   }, [url]);
 
   return { isConnected };
