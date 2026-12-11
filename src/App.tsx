@@ -9,8 +9,9 @@ const App = () => {
 
   return (
     <div className="p-6 bg-gray-900 min-h-screen text-white">
-      <div className="flex items-center gap-2 mb-4">
+      <div className="flex items-center gap-2 mb-4" role="status">
         <span
+          aria-hidden="true"
           className={`h-3 w-3 rounded-full ${
             isConnected ? 'bg-green-500' : 'bg-red-500'
           }`}
