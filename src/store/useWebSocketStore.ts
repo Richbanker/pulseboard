@@ -12,8 +12,12 @@ type WebSocketState = {
 
 export const useWebSocketStore = create<WebSocketState>((set) => ({
   data: [],
-  addData: (point) =>
+  addData: (point) => {
+    if (!Number.isFinite(point.value) || !Number.isFinite(new Date(point.timestamp).getTime())) {
+      return;
+    }
     set((state) => ({
       data: [...state.data.slice(-29), point], // максимум 30 точек
-    })),
+    }));
+  },
 }));
