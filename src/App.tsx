@@ -8,8 +8,13 @@ const App = () => {
   const { isConnected } = useWebSocket('ws://localhost:4000');
 
   return (
-    <div className="p-6 bg-gray-900 min-h-screen text-white">
-      <div className="flex items-center gap-2 mb-4">
+    <main className="telemetry">
+      <header className="telemetry-heading">
+        <p>Monitoring / Demo stream</p>
+        <h1>Live PulseBoard</h1>
+      </header>
+      <section className="telemetry-bento" aria-label="Telemetry overview">
+      <div className="telemetry-cell flex items-center gap-2">
         <span
           className={`h-3 w-3 rounded-full ${
             isConnected ? 'bg-green-500' : 'bg-red-500'
@@ -20,20 +25,26 @@ const App = () => {
         </span>
       </div>
 
-      <h1 className="text-2xl font-bold mb-4">📈 Live PulseBoard</h1>
+      <p className="telemetry-cell"><strong>{data.length}</strong><span>Samples buffered</span></p>
+      </section>
+      <section className="telemetry-chart" aria-labelledby="signal-title">
+      <h2 id="signal-title">Incoming signal</h2>
+      <div className="telemetry-plot">
 
-      <ResponsiveContainer width="100%" height={400}>
+      <ResponsiveContainer width="100%" height="100%">
         <LineChart data={data}>
         <XAxis
           dataKey="timestamp"
           tickFormatter={(ts) => new Date(ts).toLocaleTimeString()}
         />
-        <YAxis />
-        <Tooltip />
+        <YAxis width={42} stroke="#9eabc1" />
+        <Tooltip contentStyle={{ background: "#18243a", borderColor: "#4e6080", color: "#eff5ff" }} itemStyle={{ color: "#82edeb" }} />
         <Line type="monotone" dataKey="value" stroke="#38bdf8" dot={false} />
         </LineChart>
       </ResponsiveContainer>
-    </div>
+      </div>
+      </section>
+    </main>
   );
 };
 
